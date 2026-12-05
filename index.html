@@ -2,230 +2,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little World Made for Anas</title>
-
-<style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Georgia, serif;
-  background: #f5f1e8;
-  color: #52634b;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  overflow-x: hidden;
-}
-
-.card {
-  width: 90%;
-  max-width: 550px;
-  padding: 35px 25px;
-  background: #fffdf7;
-  border: 1px solid #dce2d3;
-  border-radius: 25px;
-  box-shadow: 0 10px 35px #b7c3ae55;
-}
-
-h1 {
-  font-size: 2.4rem;
-  margin-bottom: 12px;
-}
-
-p {
-  line-height: 1.7;
-}
-
-button {
-  border: none;
-  border-radius: 30px;
-  padding: 14px 25px;
-  margin: 10px;
-  background: #829477;
-  color: white;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-button:hover {
-  background: #63785a;
-  transform: scale(1.05);
-}
-
-.hidden {
-  display: none;
-}
-
-.gift {
-  font-size: 60px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.gift:hover {
-  transform: rotate(-10deg) scale(1.15);
-}
-
-#message {
-  margin-top: 20px;
-  font-size: 1.1rem;
-}
-
-.star {
-  position: fixed;
-  color: #c1cba9;
-  animation: float 4s infinite ease-in-out;
-}
-
-@keyframes float {
-  50% { transform: translateY(-15px); }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Something for Anas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="star" style="top:10%;left:10%">✧</div>
-<div class="star" style="top:20%;right:12%">♡</div>
-<div class="star" style="bottom:15%;left:15%">✦</div>
-<div class="star" style="bottom:20%;right:10%">✧</div>
+  <div class="decor decor-one">✦</div>
+  <div class="decor decor-two">✿</div>
+  <div class="decor decor-three">★</div>
+  <div class="decor decor-four">✧</div>
 
-<div class="card">
-
-  <section id="home">
-    <div style="font-size:50px">🎂</div>
-    <h1>Happy Birthday, Anas!</h1>
-    <p>A little website, made just for you.</p>
-    <p>Ready to discover your birthday surprises?</p>
-    <button onclick="start()">Open your gift ✧</button>
-  </section>
-
-  <section id="game" class="hidden">
-    <h1>Birthday Challenge</h1>
-    <p id="question"></p>
-    <div id="answers"></div>
-    <p id="result"></p>
-  </section>
-
-  <section id="gifts" class="hidden">
-    <h1>Your little gifts</h1>
-    <p>Choose a box to reveal your surprise!</p>
-
-    <div style="display:flex;justify-content:center;gap:20px">
-      <div class="gift" onclick="openGift(0)">🎁</div>
-      <div class="gift" onclick="openGift(1)">🎁</div>
-      <div class="gift" onclick="openGift(2)">🎁</div>
+  <main class="container">
+    <div class="top-note">
+      <span>✦</span> A SPECIAL LITTLE PLACE <span>✦</span>
     </div>
 
-    <p id="message"></p>
+    <section class="hero">
+      <div class="sticker">🎂</div>
 
-    <button onclick="showLetter()">One last surprise 💌</button>
-  </section>
+      <p class="eyebrow">HEY, ANAS!</p>
 
-  <section id="letter" class="hidden">
-    <h1>To Anas ♡</h1>
-    <p>
-      Happy birthday to one of the funniest people
-      I know!
-    </p>
-    <p>
-      I hope your day is full of happiness, laughter,
-      and everything you love.
-    </p>
-    <p>
-      Thank you for all the random conversations,
-      silly jokes, and memories we've made.
-    </p>
-    <p>
-      I'm really glad we became friends.
-      You deserve the best birthday ever!
-    </p>
-    <p>— Your favourite person 🌿</p>
-  </section>
+      <h1>You thought<br>I'd forgotten?</h1>
 
-</div>
+      <p class="subtitle">
+        Well, technically... I'm just fashionably late.
+      </p>
 
-<script>
-const questions = [
-  {
-    q: "Who is the birthday boy today?",
-    a: ["A random potato", "Anas, obviously", "A secret agent"],
-    correct: 1
-  },
-  {
-    q: "Who is the boss of this friendship?",
-    a: ["Anas", "Me, obviously", "The birthday cake"],
-    correct: 1
-  },
-  {
-    q: "What is the most important birthday rule?",
-    a: ["Eat cake", "Be happy", "Give me your cake"],
-    correct: 2
-  }
-];
+      <div class="birthday-tag">
+        <span>🎈</span> 21 YEARS OF BEING YOU <span>🎈</span>
+      </div>
 
-let current = 0;
+      <p class="small-note">
+        A little late, but made just for you.
+      </p>
 
-function start() {
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("game").classList.remove("hidden");
-  showQuestion();
-}
+      <button id="startBtn" class="start-btn">
+        Open your surprise <span>↗</span>
+      </button>
+    </section>
 
-function showQuestion() {
-  const q = questions[current];
-  document.getElementById("question").textContent = q.q;
+    <footer>
+      <span>MADE WITH CARE</span>
+      <span>✦</span>
+      <span>JUST FOR ANAS</span>
+    </footer>
+  </main>
 
-  const answers = document.getElementById("answers");
-  answers.innerHTML = "";
-
-  q.a.forEach((answer, i) => {
-    const button = document.createElement("button");
-    button.textContent = answer;
-    button.onclick = () => checkAnswer(i);
-    answers.appendChild(button);
-  });
-}
-
-function checkAnswer(i) {
-  if (i === questions[current].correct) {
-    current++;
-
-    if (current === questions.length) {
-      document.getElementById("game").classList.add("hidden");
-      document.getElementById("gifts").classList.remove("hidden");
-    } else {
-      showQuestion();
-    }
-  } else {
-    document.getElementById("result").textContent =
-      "Wrong answer! Try again, birthday boy.";
-  }
-}
-
-const gifts = [
-  "Your first gift: unlimited birthday cake! 🎂",
-  "Your second gift: one free day of being the boss.",
-  "Your third gift: a reminder that you're an awesome friend!"
-];
-
-function openGift(i) {
-  document.getElementById("message").textContent = gifts[i];
-}
-
-function showLetter() {
-  document.getElementById("gifts").classList.add("hidden");
-  document.getElementById("letter").classList.remove("hidden");
-}
-</script>
-
+  <script src="script.js"></script>
 </body>
 </html>
