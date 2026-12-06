@@ -113,3 +113,169 @@ document.addEventListener("keydown", event => {
     modals.forEach(modal => modal.classList.remove("active"));
   }
 });
+
+
+// BIRTHDAY CAKE
+
+let audioStream = null;
+let audioContext = null;
+let animationId = null;
+let blownOut = false;
+
+const cakeModal = document.getElementById("cakeModal");
+const candles = document.getElementById("candles");
+const cakeResult = document.getElementById("cakeResult");
+const cakeInstruction = document.getElementById("cakeInstruction");
+
+document.getElementById("cakeBtn").addEventListener("click", () => {
+  blownOut = false;
+  candles.classList.remove("blown-out");
+  cakeResult.classList.remove("show");
+  cakeResult.textContent = "";
+  cakeInstruction.textContent =
+    "Take a breath and blow out your candles!";
+
+  document.getElementById("micBtn").disabled = false;
+  document.getElementById("micBtn").textContent =
+    "🎤 Blow into your microphone";
+
+  openModal("cakeModal");
+});
+
+function celebrateCake() {
+  if (blownOut) return;
+
+  blownOut = true;
+  candles.classList.add("blown-out");
+
+  cakeInstruction.textContent = "You did it!";
+  cakeResult.textContent =
+    "✨ Happy 21st Birthday, Anas! May all your wishes come true! ✨";
+
+  cakeResult.classList.add("show");
+
+  stopMicrophone();
+
+  document.getElementById("micBtn").disabled = true;
+  document.getElementById("micBtn").textContent =
+    "Candles blown out! 🎉";
+
+  // Confetti
+  for (let i = 0; i < 35; i++) {
+    const confetti = document.createElement("span");
+    confetti.textContent = ["✦", "★", "✧", "🎉"][
+      Math.floor(Math.random() * 4)
+    ];
+
+    confetti.style.position = "fixed";
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.top = "-20px";
+    confetti.style.fontSize = "20px";
+    confetti.style.zIndex = "9999";
+    confetti.style.pointerEvents = "none";
+
+    document.body.appendChild(confetti);
+
+    const animation = confetti.animate(
+      [
+        { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+        { transform: `translateY(100vh) rotate(500deg)`, opacity: 0 }
+      ],
+      { duration: 2500 + Math.random() * 1500 }
+    );
+
+    animation.onfinish = () => confetti.remove();
+  }
+}
+
+document.getElementById("blowBtn").addEventListener(
+  "click",
+  celebrateCake
+);
+
+document.getElementById("micBtn").addEventListener(
+  "click",
+  async () => {
+    try {
+      audioStream = await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+
+      audioContext = new AudioContext();
+
+      const source = audioContext.createMediaStreamSource(audioStream);
+      const analyser = audioContext.createAnalyser();
+
+      analyser.fftSize = 1024;
+      source.connect(analyser);
+
+      const data = new Uint8Array(analyser.fftSize);
+
+      cakeInstruction.textContent =
+        "Microphone ready! Blow towards your phone!";
+
+      let loudFrames = 0;
+
+      function detectBlow() {
+        if (blownOut) return;
+
+        analyser.getByteTimeDomainData(data);
+
+        let sum = 0;
+
+        for (let i = 0; i < data.length; i++) {
+          const value = (data[i] - 128) / 128;
+          sum += value * value;
+        }
+
+        const volume = Math.sqrt(sum / data.length);
+
+        if (volume > 0.09) {
+          loudFrames++;
+        } else {
+          loudFrames = Math.max(0, loudFrames - 2);
+        }
+
+        if (loudFrames > 12) {
+          celebrateCake();
+          return;
+        }
+
+        animationId = requestAnimationFrame(detectBlow);
+      }
+
+      detectBlow();
+
+    } catch (error) {
+      cakeInstruction.textContent =
+        "Microphone unavailable. Use the button below instead!";
+    }
+  }
+);
+
+function stopMicrophone() {
+  if (animationId) {
+    cancelAnimationFrame(animationId);
+    animationId = null;
+  }
+
+  if (audioStream) {
+    audioStream.getTracks().forEach(track => track.stop());
+    audioStream = null;
+  }
+
+  if (audioContext) {
+    audioContext.close();
+    audioContext = null;
+  }
+}
+
+document.querySelectorAll('[data-close="cakeModal"]').forEach(button => {
+  button.addEventListener("click", stopMicrophone);
+});
+
+cakeModal.addEventListener("click", event => {
+  if (event.target === cakeModal) {
+    stopMicrophone();
+  }
+});
