@@ -207,6 +207,65 @@
 </div>
 
   
+<div class="wish-card newyear-card">
+    <div class="card-icon">🎄</div>
+    <h3>A Christmas Adventure</h3>
+    <p>Two little games and one special surprise.</p>
+    <button id="newYearBtn">Start the adventure</button>
+</div>
+
+<!-- NEW YEAR GAME -->
+<div id="newYearGame" class="ny-overlay">
+    <div class="ny-container">
+        <button id="nyClose" class="ny-close">✕</button>
+
+        <div id="nyIntro">
+            <div class="ny-snowflake">❄</div>
+            <p class="ny-small">A SPECIAL WINTER ADVENTURE</p>
+            <h2>Welcome to the<br>Christmas World!</h2>
+            <p>Two games are waiting for you.<br>Are you ready, Anas?</p>
+            <button id="nyStart">Let's go!</button>
+        </div>
+
+        <div id="giftGame" class="ny-stage" hidden>
+            <p class="ny-small">GAME 1 OF 2</p>
+            <h2>Santa's Lost Presents</h2>
+            <p>Santa lost 5 presents in the snow.<br>Can you find them all?</p>
+            <p class="ny-counter">Found: <span id="giftCount">0</span>/5</p>
+            <div id="giftGrid" class="gift-grid"></div>
+            <p id="giftMessage" class="ny-message">Tap the snow to search!</p>
+        </div>
+
+        <div id="memoryGame" class="ny-stage" hidden>
+            <p class="ny-small">GAME 2 OF 2</p>
+            <h2>Christmas Memory</h2>
+            <p>Find all 6 matching pairs!</p>
+            <p class="ny-counter">Pairs: <span id="pairCount">0</span>/6</p>
+            <div id="memoryGrid" class="memory-grid"></div>
+            <p id="memoryMessage" class="ny-message">Find the matching cards!</p>
+        </div>
+
+        <div id="nyFinal" hidden>
+            <div class="ny-snowflake">✨</div>
+            <p class="ny-small">YOU DID IT!</p>
+            <h2>Merry Christmas<br>& Happy New Year, Anas!</h2>
+            <p>
+                I hope the coming year brings you happiness,
+                exciting opportunities, unforgettable memories
+                and countless reasons to smile.
+            </p>
+            <p>
+                I'm genuinely glad our paths crossed.
+                Here's to another year of adventures and laughter!
+            </p>
+            <p class="ny-signature">Your internet sister ♡</p>
+            <div class="ny-stars">✦ ✧ ✦ ✧ ✦</div>
+            <button id="nyFinish">One last time ✨</button>
+        </div>
+    </div>
+</div>
+
+  
   <button class="back-btn" id="backBtn">
     ← Go back
   </button>
