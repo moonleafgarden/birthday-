@@ -479,3 +479,186 @@ body {
     margin-bottom: 15px;
   }
 }
+
+
+/* NEW YEAR ADVENTURE */
+
+.newyear-card {
+    background: linear-gradient(135deg, #173b32, #285747);
+    color: #fff8e9;
+}
+
+.newyear-card p {
+    color: #e5e9d8;
+}
+
+.newyear-card button {
+    background: #e4c27a;
+    color: #173b32;
+}
+
+.ny-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(8, 24, 21, 0.96);
+    overflow-y: auto;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.ny-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    min-height: 430px;
+    margin: auto;
+    padding: 45px 22px;
+    border: 1px solid #b99b5b;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #183d33, #102b27);
+    color: #fff8e9;
+    text-align: center;
+    box-shadow: 0 15px 60px #0008;
+}
+
+.ny-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    background: transparent;
+    color: #fff8e9;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.ny-small {
+    color: #e4c27a;
+    letter-spacing: 3px;
+    font-size: 11px;
+    margin-bottom: 15px;
+}
+
+.ny-container h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(27px, 6vw, 39px);
+    margin: 15px 0;
+    color: #f5dfac;
+}
+
+.ny-container p {
+    line-height: 1.7;
+}
+
+.ny-container button:not(.ny-close) {
+    background: #e4c27a;
+    color: #183d33;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    margin-top: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.ny-container button:not(.ny-close):hover {
+    transform: translateY(-3px);
+}
+
+.ny-snowflake {
+    font-size: 55px;
+    color: #e4c27a;
+    margin-bottom: 15px;
+}
+
+.ny-stage {
+    padding-top: 15px;
+}
+
+.ny-counter {
+    color: #e4c27a;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.gift-grid,
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 400px;
+    margin: 25px auto;
+}
+
+.gift-tile,
+.memory-card {
+    aspect-ratio: 1;
+    border: 1px solid #d6bd80;
+    border-radius: 13px;
+    background: #e9dfc5;
+    color: #183d33;
+    font-size: 27px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: .2s;
+}
+
+.gift-tile:hover,
+.memory-card:hover {
+    transform: scale(1.05);
+}
+
+.gift-tile.found,
+.memory-card.matched {
+    background: #d7bd7b;
+    cursor: default;
+}
+
+.memory-card {
+    font-size: 30px;
+}
+
+.memory-card.flipped {
+    background: #fff8e9;
+}
+
+.ny-message {
+    color: #f5dfac;
+    min-height: 28px;
+}
+
+.ny-signature {
+    color: #e4c27a;
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    margin-top: 25px;
+}
+
+.ny-stars {
+    color: #e4c27a;
+    font-size: 25px;
+    margin-top: 20px;
+}
+
+@media (max-width: 450px) {
+    .ny-container {
+        padding: 50px 15px 30px;
+    }
+
+    .gift-grid,
+    .memory-grid {
+        gap: 7px;
+    }
+
+    .gift-tile,
+    .memory-card {
+        border-radius: 9px;
+        font-size: 23px;
+    }
+}
