@@ -279,3 +279,177 @@ cakeModal.addEventListener("click", event => {
     stopMicrophone();
   }
 });
+
+
+// NEW YEAR ADVENTURE
+
+const nyOverlay = document.getElementById("newYearGame");
+
+const nyIntro = document.getElementById("nyIntro");
+const giftGame = document.getElementById("giftGame");
+const memoryGame = document.getElementById("memoryGame");
+const nyFinal = document.getElementById("nyFinal");
+
+document.getElementById("newYearBtn").addEventListener("click", () => {
+    nyOverlay.style.display = "flex";
+});
+
+document.getElementById("nyClose").addEventListener("click", () => {
+    nyOverlay.style.display = "none";
+});
+
+document.getElementById("nyStart").addEventListener("click", () => {
+    nyIntro.hidden = true;
+    giftGame.hidden = false;
+    startGiftGame();
+});
+
+document.getElementById("nyFinish").addEventListener("click", () => {
+    nyOverlay.style.display = "none";
+});
+
+function startGiftGame() {
+    const grid = document.getElementById("giftGrid");
+    const count = document.getElementById("giftCount");
+    const message = document.getElementById("giftMessage");
+
+    grid.innerHTML = "";
+    count.textContent = "0";
+    message.textContent = "Tap the snow to search!";
+
+    let gifts = [];
+
+    while (gifts.length < 5) {
+        const number = Math.floor(Math.random() * 12);
+        if (!gifts.includes(number)) gifts.push(number);
+    }
+
+    let found = 0;
+
+    for (let i = 0; i < 12; i++) {
+        const tile = document.createElement("button");
+        tile.className = "gift-tile";
+        tile.textContent = "❄️";
+
+        tile.addEventListener("click", () => {
+            if (tile.disabled) return;
+
+            tile.disabled = true;
+
+            if (gifts.includes(i)) {
+                tile.textContent = "🎁";
+                tile.classList.add("found");
+                found++;
+                count.textContent = found;
+                message.textContent = "You found a present! ✨";
+            } else {
+                tile.textContent = "🌨️";
+                message.textContent = "No present here. Keep looking!";
+            }
+
+            if (found === 5) {
+                message.textContent = "You found all the presents! 🎉";
+
+                const next = document.createElement("button");
+                next.textContent = "Next game →";
+                next.addEventListener("click", () => {
+                    giftGame.hidden = true;
+                    memoryGame.hidden = false;
+                    startMemoryGame();
+                });
+
+                giftGame.appendChild(next);
+            }
+        });
+
+        grid.appendChild(tile);
+    }
+}
+
+function startMemoryGame() {
+    const grid = document.getElementById("memoryGrid");
+    const count = document.getElementById("pairCount");
+    const message = document.getElementById("memoryMessage");
+
+    const symbols = ["🎄", "🎁", "⭐", "❄️", "🦌", "🔔"];
+    const cards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+
+    grid.innerHTML = "";
+    count.textContent = "0";
+    message.textContent = "Find the matching cards!";
+
+    let firstCard = null;
+    let secondCard = null;
+    let locked = false;
+    let pairs = 0;
+
+    cards.forEach((symbol) => {
+        const card = document.createElement("button");
+        card.className = "memory-card";
+        card.textContent = "?";
+        card.dataset.symbol = symbol;
+
+        card.addEventListener("click", () => {
+            if (
+                locked ||
+                card.classList.contains("flipped") ||
+                card.classList.contains("matched")
+            ) return;
+
+            card.textContent = symbol;
+            card.classList.add("flipped");
+
+            if (!firstCard) {
+                firstCard = card;
+                return;
+            }
+
+            secondCard = card;
+            locked = true;
+
+            if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+                firstCard.classList.add("matched");
+                secondCard.classList.add("matched");
+
+                firstCard.classList.remove("flipped");
+                secondCard.classList.remove("flipped");
+
+                pairs++;
+                count.textContent = pairs;
+
+                firstCard = null;
+                secondCard = null;
+                locked = false;
+
+                if (pairs === 6) {
+                    message.textContent = "Perfect! You found every pair! 🎉";
+
+                    const finish = document.createElement("button");
+                    finish.textContent = "Reveal my surprise ✨";
+                    finish.addEventListener("click", () => {
+                        memoryGame.hidden = true;
+                        nyFinal.hidden = false;
+                    });
+
+                    memoryGame.appendChild(finish);
+                }
+            } else {
+                message.textContent = "Not a match! Try again.";
+
+                setTimeout(() => {
+                    firstCard.textContent = "?";
+                    secondCard.textContent = "?";
+
+                    firstCard.classList.remove("flipped");
+                    secondCard.classList.remove("flipped");
+
+                    firstCard = null;
+                    secondCard = null;
+                    locked = false;
+                }, 800);
+            }
+        });
+
+        grid.appendChild(card);
+    });
+}
